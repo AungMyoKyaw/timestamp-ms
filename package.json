@@ -1,17 +1,29 @@
 {
-  "name": "workspace",
+  "name": "timestamp-ms",
   "version": "1.0.0",
-  "description": "",
+  "description": "A timestamp microservice that converts natural language dates to Unix timestamps and vice versa",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start":"node index.js"
+    "start": "node index.js",
+    "test": "node --test"
   },
-  "keywords": [],
+  "keywords": [
+    "timestamp",
+    "microservice",
+    "unix",
+    "date",
+    "api"
+  ],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aungmyokyaw/timestamp-ms.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "dependencies": {
-    "express": "^4.14.0",
-    "moment": "^2.15.1"
+    "express": "^4.21.2"
   }
 }
