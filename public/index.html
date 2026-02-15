@@ -2,59 +2,82 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A timestamp microservice that converts between Unix timestamps and natural language dates">
     <title>Timestamp Microservice</title>
-    <style type="text/css">
-        h1,h2{
-            font-family: sans-serif;
-            font-weight: bold;
-            font-size:2em;
-            text-align:center;
+    <style>
+        * {
+            box-sizing: border-box;
         }
-        a{
-            text-decoration:none;
-            display:block;
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.6;
         }
-        h2{
-            text-align:left;
-            width:80%;
-            margin:1em auto;
-            border-left:.2em solid #eee;
-            padding:.3em;
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #333;
         }
-        h2:after{
-            content:' :';
-            text-align:left;
+        h2 {
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #eee;
+            color: #555;
         }
-        div{
-            width:80%;
-            margin:auto;
+        .example-link {
+            display: block;
+            padding: 0.75rem 1rem;
+            margin: 0.5rem 0;
+            background: #f5f5f5;
+            border-radius: 4px;
+            color: #0066cc;
+            text-decoration: none;
+            word-break: break-all;
         }
-        div a{
-            padding:.4em;
-            font-family:sans-serif;
-            font-size:1.3em;
+        .example-link:hover {
+            background: #e8e8e8;
         }
-        div code {
-            font-family:sans-serif;
-            font-size:1.3em;
-            
+        code {
+            display: block;
+            padding: 1rem;
+            background: #f5f5f5;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+        .api-section {
+            margin-top: 2rem;
         }
     </style>
 </head>
 <body>
-    <a href="./">
-        <h1>Timestamp Microservice</h1>
-    </a>
+    <h1>Timestamp Microservice</h1>
+
     <h2>Example Usage</h2>
     <div>
-        <a href="./December%2015,%202015" target="_blank">http://timestampms-fcc.herokuapp.com/December%2015,%202015</a>
-        <a href="./1450137600" target="_blank">http://timestampms-fcc.herokuapp.com/1450137600</a>
+        <a href="./api/December%2015,%202015" class="example-link" target="_blank">
+            GET /api/December%2015,%202015
+        </a>
+        <a href="./api/1450137600" class="example-link" target="_blank">
+            GET /api/1450137600
+        </a>
     </div>
+
     <h2>Example Output</h2>
     <div>
-        <code>
-            { "unix": 1450137600, "natural": "December 15, 2015" }
-        </code>
+        <code>{ "unix": 1450137600, "natural": "December 15, 2015" }</code>
+    </div>
+
+    <div class="api-section">
+        <h2>API Endpoints</h2>
+        <code>GET /api/:time - Convert timestamp or date string</code>
+        <code style="margin-top: 0.5rem;">GET /health - Health check endpoint</code>
     </div>
 </body>
 </html>
